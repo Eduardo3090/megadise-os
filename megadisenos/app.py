@@ -56,6 +56,10 @@ app.secret_key = _SECRET_KEY
 content_store.init_db()
 editor_visual.registrar(app)
 
+# Conexión con el admin central de SertainsLabs: historial de cambios del editor
+import sertains_conexion
+sertains_conexion.init(app)
+
 # Opcional (recomendado en el plan gratuito de Render, donde el disco se borra al reiniciar):
 # si no existe administrador y están definidas ADMIN_USUARIO y ADMIN_PASSWORD_HASH,
 # se crea automáticamente al arrancar. Así nadie puede "adueñarse" del panel
